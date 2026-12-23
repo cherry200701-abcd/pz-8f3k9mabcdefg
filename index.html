@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>春晚主题——四季 · 古风水彩拼图</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 喜庆春节背景装饰层（水彩祥云、红灯笼、中国结、剪纸窗花） -->
+  <div class="festive-bg" aria-hidden="true">
+    <div class="watercolor-wash wash-top-left"></div>
+    <div class="watercolor-wash wash-top-right"></div>
+    <div class="watercolor-wash wash-bottom"></div>
+
+    <!-- 顶部悬挂传统大红灯笼串 -->
+    <div class="lantern-row">
+      <div class="bg-lantern l1">
+        <div class="l-cord"></div>
+        <div class="l-cap"></div>
+        <div class="l-globe"><span>福</span></div>
+        <div class="l-cap"></div>
+        <div class="l-tassel"></div>
+      </div>
+      <div class="bg-lantern l2">
+        <div class="l-cord"></div>
+        <div class="l-cap"></div>
+        <div class="l-globe"><span>春</span></div>
+        <div class="l-cap"></div>
+        <div class="l-tassel"></div>
+      </div>
+      <div class="bg-lantern l3">
+        <div class="l-cord"></div>
+        <div class="l-cap"></div>
+        <div class="l-globe"><span>禧</span></div>
+        <div class="l-cap"></div>
+        <div class="l-tassel"></div>
+      </div>
+      <div class="bg-lantern l4">
+        <div class="l-cord"></div>
+        <div class="l-cap"></div>
+        <div class="l-globe"><span>乐</span></div>
+        <div class="l-cap"></div>
+        <div class="l-tassel"></div>
+      </div>
+    </div>
+
+    <!-- 传统祥云与剪纸角花 SVG -->
+    <svg class="bg-cloud cloud-left" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 92 C18 68, 48 58, 66 70 C74 44, 118 38, 136 62 C156 48, 194 56, 196 80 C216 74, 240 84, 240 100 L10 100 Z" fill="#e58a7b" opacity="0.16"/>
+      <path d="M36 96 C40 76, 68 72, 82 82 C94 60, 134 58, 148 78 C168 68, 198 76, 202 96 Z" fill="#d94f3d" opacity="0.12"/>
+    </svg>
+    <svg class="bg-cloud cloud-right" viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 92 C18 68, 48 58, 66 70 C74 44, 118 38, 136 62 C156 48, 194 56, 196 80 C216 74, 240 84, 240 100 L10 100 Z" fill="#e6a85c" opacity="0.18"/>
+      <path d="M36 96 C40 76, 68 72, 82 82 C94 60, 134 58, 148 78 C168 68, 198 76, 202 96 Z" fill="#d94f3d" opacity="0.12"/>
+    </svg>
+  </div>
+
+  <!-- 动态春节氛围画布（洒金纸屑、红梅花瓣、喜庆小烟花星点） -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部控制栏 -->
+  <div class="top-controls">
+    <button id="btn-replay" class="ctrl-btn hidden" title="重温四季融合转圈动画">
+      <span class="ctrl-icon">✦</span> 重温动画
+    </button>
+    <button id="btn-sound" class="ctrl-btn" title="开启或关闭古风音效">
+      <span class="ctrl-icon">♪</span> <span id="sound-label">音效开</span>
+    </button>
+  </div>
+
+  <!-- 1. 初始喜庆封面界面 -->
+  <section id="intro-screen" class="screen active">
+    <div class="intro-frame">
+      <!-- 传统剪纸菱形福字 -->
+      <div class="fu-diamond" aria-hidden="true"><span>福</span></div>
+
+      <div class="corner-ornament tl"></div>
+      <div class="corner-ornament tr"></div>
+      <div class="corner-ornament bl"></div>
+      <div class="corner-ornament br"></div>
+
+      <div class="seal-badge">恭贺新禧 · 岁启华章</div>
+      <h1 class="intro-title">春晚主题——四季</h1>
+      <p class="intro-subtitle">轻启水彩国风四时画卷 · 拼合春夏秋冬 · 共赏岁末好戏</p>
+
+      <div class="intro-divider">
+        <span class="line"></span>
+        <span class="knot">❖</span>
+        <span class="line"></span>
+      </div>
+
+      <button id="btn-enter" class="enter-btn" type="button">
+        <span class="enter-btn-text">点击进入</span>
+        <span class="enter-btn-glow"></span>
+      </button>
+      <p class="intro-tip">电脑与手机竖屏皆可畅玩 · 建议开启声音</p>
+    </div>
+  </section>
+
+  <!-- 2. 主交互舞台界面 -->
+  <main id="game-screen" class="screen">
+    <!-- 置顶文字拼图：春晚主题——四季 -->
+    <header class="header-puzzle-wrap">
+      <button id="title-puzzle" class="title-puzzle locked" type="button" aria-label="春晚主题——四季完整节目单">
+        <span class="puzzle-tab tab-left" aria-hidden="true"></span>
+        <span class="puzzle-tab tab-right" aria-hidden="true"></span>
+        <span class="title-seal">春</span>
+        <span class="title-puzzle-inner">
+          <span class="title-text">春晚主题——四季</span>
+          <span class="title-status" id="title-status">拼齐春夏秋冬解锁完整节目单</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- 引导提示语 -->
+    <div class="guide-banner" id="guide-banner">
+      将悬浮的<strong>春、夏、秋、冬</strong>水彩古风拼图，拖入（或点选放入）对应画框
+    </div>
+
+    <!-- 主内容区域：电脑端宽大展示（两行2x2底盘 + 悬浮拼图区） -->
+    <div class="stage-layout" id="stage-layout">
+      <!-- 四季两行拼图画盘：第一行 春、夏；第二行 秋、冬 -->
+      <section class="board-section" aria-label="四季拼图底盘">
+        <div class="puzzle-board" id="puzzle-board">
+          <div class="board-slot" data-season="spring">
+            <div class="slot-outline">
+              <span class="slot-char">春</span>
+              <span class="slot-hint">枯木逢春</span>
+            </div>
+            <div class="slot-sparkle-layer"></div>
+          </div>
+          <div class="board-slot" data-season="summer">
+            <div class="slot-outline">
+              <span class="slot-char">夏</span>
+              <span class="slot-hint">盛夏繁花</span>
+            </div>
+            <div class="slot-sparkle-layer"></div>
+          </div>
+          <div class="board-slot" data-season="autumn">
+            <div class="slot-outline">
+              <span class="slot-char">秋</span>
+              <span class="slot-hint">金秋稻香</span>
+            </div>
+            <div class="slot-sparkle-layer"></div>
+          </div>
+          <div class="board-slot" data-season="winter">
+            <div class="slot-outline">
+              <span class="slot-char">冬</span>
+              <span class="slot-hint">踏雪寻梅</span>
+            </div>
+            <div class="slot-sparkle-layer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 悬浮古风拼图区 -->
+      <section class="tray-section" id="tray-section" aria-label="悬浮四季拼图">
+        <div class="tray-title">待拼四季画片</div>
+        <div class="floating-tray" id="floating-tray">
+          <!-- 由 script.js 动态渲染四张浅色水彩古风拼图 -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 动画结束后的操作提示 -->
+    <footer class="unlocked-footer hidden" id="unlocked-footer">
+      <span>✦ 点击任意<strong>季节拼图</strong>查看该季节目，点击置顶<strong>「春晚主题——四季」</strong>查看完整节目单 ✦</span>
+    </footer>
+  </main>
+
+  <!-- 3. 剧情动画遮罩层：四季串联融合转圈 + 轮流放大 + 旁边展示节目内容 -->
+  <section id="story-overlay" class="story-overlay hidden" aria-label="四季融合转圈动画">
+    <div class="story-header">
+      <span class="story-badge">四季流转 · 融合呈祥</span>
+      <button id="btn-skip-story" class="skip-btn" type="button">跳过动画 ⟫</button>
+    </div>
+
+    <div class="story-main">
+      <!-- 左侧（手机端上方）：四季融合转圈华丽舞台 -->
+      <div class="orbit-stage" id="orbit-stage">
+        <!-- 专属流光连线、花瓣星芒与烟花特效画布 -->
+        <canvas id="story-fx-canvas" class="story-fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- 多层华丽国风旋转光环与光晕 -->
+        <div class="orbit-halo-bg"></div>
+        <div class="orbit-ring-outer"></div>
+        <div class="orbit-ring-glow"></div>
+        <div class="orbit-ring-dashed"></div>
+        <div class="orbit-center-emblem" id="orbit-center-emblem">
+          <span>融</span>
+        </div>
+
+        <!-- 四季旋转容器 -->
+        <div class="orbit-spinner" id="orbit-spinner">
+          <!-- 由 script.js 动态生成春、夏、秋、冬四个环绕节点 -->
+        </div>
+      </div>
+
+      <!-- 右侧（手机端下方）：当前放大季节的节目内容展示笺 -->
+      <aside class="story-side-card" id="story-side-card">
+        <div class="side-card-head">
+          <div class="side-season-bigchar" id="side-season-bigchar">融</div>
+          <div class="side-card-head-text">
+            <div class="side-card-ribbon" id="story-stage-tag">四时融合</div>
+            <h2 class="side-card-title" id="caption-season">春夏秋冬 · 流光汇聚</h2>
+          </div>
+        </div>
+        <p class="side-card-poem" id="caption-poem">四时画卷首尾相衔，共启新春盛典</p>
+        <div class="side-card-programs" id="caption-programs">
+          <!-- 动态展示当前放大季节的节目 -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- 底部进度指示 -->
+    <div class="story-dots" id="story-dots">
+      <span class="dot active" data-step="0">融</span>
+      <span class="dot" data-step="1">春</span>
+      <span class="dot" data-step="2">夏</span>
+      <span class="dot" data-step="3">秋</span>
+      <span class="dot" data-step="4">冬</span>
+      <span class="dot" data-step="5">合</span>
+    </div>
+  </section>
+
+  <!-- 4. 节目单弹窗（古风宣纸卷轴） -->
+  <div id="program-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="scroll-modal" id="scroll-modal">
+      <div class="scroll-rod rod-top"></div>
+      <button id="btn-close-modal" class="modal-close" type="button" aria-label="关闭节目单">✕</button>
+
+      <div class="modal-body-inner">
+        <div class="modal-header">
+          <span class="modal-tag" id="modal-tag">春晚节目单</span>
+          <h2 class="modal-title" id="modal-title">春晚主题——四季</h2>
+          <p class="modal-desc" id="modal-desc"></p>
+        </div>
+
+        <ul class="program-list" id="program-list">
+          <!-- 动态填充节目项 -->
+        </ul>
+
+        <div class="modal-footer-note" id="modal-footer-note">
+          演职人员：嘟嘟 · 金金
+        </div>
+      </div>
+
+      <div class="scroll-rod rod-bottom"></div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
